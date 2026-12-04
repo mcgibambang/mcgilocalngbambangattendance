@@ -203,7 +203,7 @@
         input.value = "";
         sync();
         if (!ok) show("err", "Saved for now, but the browser blocked storage. Export before closing this page.");
-        else show("ok", "Welcome, " + res.name + "! Attendance recorded.");
+        else show("ok", "Attendance Recorded.");
       })
       .catch(function () { show("err", "Can't reach the server. Check your internet and try again."); })
       .then(function () { submitBtn.disabled = false; input.focus(); });
