@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -161,7 +161,7 @@
       tr.appendChild(td); rowsEl.appendChild(tr);
       return;
     }
-    list.slice(0, 10).forEach(function (item) {
+    list.forEach(function (item) {
       var tr = document.createElement("tr");
       [[item.id, "id"], [item.name, ""], [item.date, ""], [item.time, ""]].forEach(function (c) {
         var td = document.createElement("td");
@@ -194,7 +194,7 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (!res.found) { show("err", "Local ID " + id + " was not found. Please check your ID."); input.select(); return; }
-        if (res.already) { show("err", "ID " + id + " (" + res.name + ") is already recorded today."); input.select(); refresh(); return; }
+        if (res.already) { show("err", "ID " + id + " (" + res.name + ") was already recorded today."); input.select(); refresh(); return; }
         var now = new Date();
         var list = load();
         list.push({ id: id, name: res.name, t: now.getTime(), s: false });
